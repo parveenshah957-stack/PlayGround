@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#080d14" />
+  <title>WORLD DRIVE — Ultimate Supercar Experience</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <main id="game">
+    <div id="viewport"></div>
+    <div class="vignette"></div>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="World Drive home"><span class="brand-mark">W</span><span>WORLD<span class="brand-light">DRIVE</span><small>ULTIMATE SUPERCAR EXPERIENCE</small></span></a>
+      <div class="location"><span class="live-dot"></span><span id="locationName">TOKYO · SHIBUYA</span><i></i><span id="weatherName">CLEAR · 21°C</span></div>
+      <button class="icon-btn" id="pauseBtn" title="Pause game" aria-label="Pause game"><span class="pause-icon">Ⅱ</span></button>
+    </header>
+    <section class="mission-card">
+      <div class="eyebrow"><span class="eyebrow-line"></span> FREE ROAM <span class="eyebrow-line"></span></div>
+      <h1>THE WORLD<br/><em>IS YOURS.</em></h1>
+      <p>From neon-lit Tokyo to the clouds above Chiang Mai.</p>
+      <div class="region-row"><span class="region-active" id="regionCity">01&nbsp; TOKYO</span><span class="region-divider">/</span><span id="regionMountain">02&nbsp; THAILAND</span></div>
+      <div class="progress-track"><span id="regionProgress"></span></div>
+      <div class="mission-footer"><span>OPEN WORLD</span><span>NO LIMITS <b>↗</b></span></div>
+    </section>
+    <div class="world-label" id="worldLabel"><span class="label-pin"></span><div><strong>SHIBUYA CROSSING</strong><small>JAPAN · TOKYO</small></div></div>
+    <div class="hud-top-right"><div class="time-weather"><span class="sun-icon" id="weatherIcon">☼</span><span><b id="timeText">19:42</b><small id="skyText">GOLDEN HOUR</small></span></div><button id="weatherBtn" class="weather-btn" title="Change weather">☁ <span>WEATHER</span></button></div>
+    <div class="minimap-card"><div class="map-head"><span>WORLD MAP</span><span class="map-expand">N <b>↑</b></span></div><canvas id="minimap" width="190" height="154"></canvas><div class="map-foot"><i class="map-dot"></i><span id="mapRegion">TOKYO BAY</span><span class="map-scale">2 km</span></div></div>
+    <div class="speed-cluster"><div class="gear-display"><span id="gearNum">D</span><small>GEAR</small></div><div class="speed-readout"><div><strong id="speedNum">000</strong><span>KM/H</span></div><div class="speed-track"><span id="speedFill"></span></div><div class="speed-caption"><span>0</span><span>320</span></div></div></div>
+    <div class="drive-status"><span class="status-light"></span><span id="driveMode">SPORT</span><i></i><span id="cameraMode">CHASE CAM</span></div>
+    <nav class="bottom-controls" aria-label="Game controls"><div class="control-group"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>DRIVE</span></div><div class="control-divider"></div><div class="control-group"><kbd>SPACE</kbd><span>HANDBRAKE</span></div><div class="control-divider"></div><div class="control-group"><kbd>C</kbd><span>CAMERA</span></div><div class="control-divider"></div><div class="control-group"><kbd>R</kbd><span>RESET</span></div></nav>
+    <div class="touch-controls" id="touchControls"><button data-key="ArrowLeft">◀</button><button data-key="ArrowDown">▼</button><button data-key="ArrowUp">▲</button><button data-key="ArrowRight">▶</button><button data-key="Space">DRIFT</button></div>
+    <button class="garage-tab" id="garageOpen"><span class="garage-icon">▰</span><span>GARAGE</span><span class="garage-count">08</span></button>
+    <div id="toast" class="toast" aria-live="polite"></div>
+    <section class="garage-overlay" id="garageOverlay" aria-hidden="true">
+      <div class="garage-backdrop"></div><div class="garage-panel"><div class="garage-heading"><div><span class="eyebrow"><span class="eyebrow-line"></span> YOUR COLLECTION</span><h2>THE <em>GARAGE</em></h2></div><button id="garageClose" class="icon-btn close-btn" aria-label="Close garage">×</button></div><p class="garage-subtitle">Choose your machine. The road is waiting.</p>
+        <div class="car-showcase"><div class="car-image-wrap"><div class="car-glow"></div><div id="carPreview" class="car-preview"></div><span class="car-index" id="carIndex">01 / 08</span></div><div class="car-info"><span class="car-brand" id="carBrand">LAMBORGHINI</span><h3 id="carName">AVENTADOR SVJ</h3><div class="car-class"><span>S</span><span id="carClass">HYPERCAR</span><span class="car-rating" id="carRating">S 923</span></div><div class="stat-row"><span>POWER</span><div class="stat-track"><i id="powerStat"></i></div><b id="powerText">770 HP</b></div><div class="stat-row"><span>0–100</span><div class="stat-track"><i id="accelStat"></i></div><b id="accelText">2.8 SEC</b></div><div class="stat-row"><span>TOP SPEED</span><div class="stat-track"><i id="topStat"></i></div><b id="topText">350 KM/H</b></div><div class="swatches" id="swatches"></div><button class="drive-btn" id="selectCar">DRIVE THIS CAR <span>→</span></button></div></div>
+        <div class="car-selector"><button id="carPrev" aria-label="Previous car">←</button><div class="car-thumbnails" id="carThumbnails"></div><button id="carNext" aria-label="Next car">→</button></div>
+        <div class="garage-tip"><span>↔</span> SELECT A VEHICLE <i></i> <span>●</span> PAINT FINISHES</div>
+      </div>
+    </section>
+    <section id="pauseOverlay" class="pause-overlay" aria-hidden="true"><div><span class="eyebrow">TAKE YOUR TIME</span><h2>WORLD <em>PAUSED</em></h2><button id="resumeBtn" class="drive-btn">RESUME DRIVE <span>→</span></button></div></section>
+    <div id="loading" class="loading-screen"><div class="loading-logo">W<span>D</span></div><div class="loading-title">WORLD DRIVE</div><div class="loading-line"><span></span></div><small>PREPARING YOUR WORLD</small></div>
+  </main>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
